@@ -1,0 +1,36 @@
+//estilos main//
+.main-novedades{
+    background-color: #7f79f7
+
+
+}
+.box1{ 
+    background-color: ☐ green; 
+    position: fixed; 
+    bottom: 30px; 
+    right: 30px;
+ }
+//estilos footer//
+    .footer-novedades{
+        border-bottom: 1px solid #ccc;
+        background-color: #7f79f7;
+        height: 60vh;
+        display: flex;
+        align-items: left;
+        margin: 10px;
+        
+        .metodosp{
+            font-family: 'Playfair Display', serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: left;
+        }
+        .metodose{
+            font-family: 'Playfair Display', serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: right
+            
+        }
+    }
+    

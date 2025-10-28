@@ -1,0 +1,142 @@
+//estilos primer html "index"//
+header, .nombre, .galeria-productos, footer{
+    border-bottom: 1px solid #e0e0e0;
+}
+//header//
+header{
+    border-bottom: 1px solid #c7c6c6;
+    background-color: grey;
+
+
+    .descuento{
+        font-style: normal;
+        background-color: white;
+
+    }
+    .limitado{
+        background-color: black;
+        color: white;
+        text-align: center;
+
+    } 
+    .navbar {
+        background-color: grey;
+      
+        .navbar-brand img.logo {
+          height: 150px;
+        }
+      
+        .navbar-toggler {
+          border: none;
+      
+          &:focus {
+            box-shadow: none;
+          }
+        }
+      
+        .navbar-collapse {
+          background-color: grey; // para que coincida cuando se despliegue en mobile
+        }
+      
+        .nav-link {
+          color: black;
+      
+          &:hover {
+            color: darkblue;
+          }
+        }
+      }
+         
+    }
+    
+//main//
+main{
+background-color: white;
+.nombre {
+    color: black;
+    font-size: 60px;
+    font-family: 'Playfair Display', serif;
+    display: flex;
+    justify-content:center; 
+    align-items: center;     
+    height: 20vh; 
+
+      section{
+        background-color: #c7c6c6;
+        justify-content:center;
+        font-size: 60px;
+        height: 20vh;
+      }
+    }
+
+      .galeria-productos{
+            display: flex;
+            flex-wrap: wrap; /* Para que salten a la siguiente fila si no entran */
+            gap: 60px; /* Espacio entre los productos */
+            justify-content: center;
+            margin: 10px;
+        
+      }
+      .producto {
+        width: 200px;
+        padding: 10px;
+        background-color: #f9f9f9;
+        text-align: center;
+        margin: 5px;
+        font-family: 'Playfair Display', serif;
+      
+        img {
+          width: 100%; // para que se adapte
+          height: auto;
+        }
+      }
+      
+      @media (max-width: 600px) {
+        .producto {
+          width: 100%; // ocupan todo el ancho en celular
+        }
+      }
+
+      .box1{ 
+        background-color: ☐ green; 
+        position: fixed; 
+        bottom: 30px; 
+        right: 30px;
+     }
+     .descuentoo{
+        position: relative;
+     }
+     .descuento-numero{
+        position: absolute;
+        top: 0;
+        right: 0%;
+        color: white;
+        background-color: red;
+     }
+     .carrito{
+        background-color: rgb(126, 248, 126);
+     }
+    }
+
+
+    //footer//
+    footer{
+        border-bottom: 1px solid #ccc;
+        background-color: white;
+        height: 60vh;
+        display: flex;
+        align-items: center;
+        margin: 10px;
+        
+        .metodosp{
+            font-family: 'Playfair Display', serif;
+            flex-direction: column;
+            justify-content: left;
+        }
+        .metodose{
+            font-family: 'Playfair Display', serif;
+            flex-direction: column;
+            justify-content: right
+            
+        }
+    }

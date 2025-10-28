@@ -1,0 +1,32 @@
+/* Fondo general de la página */
+body {
+  background-color: #F7F3EB;  /* crema elegante */
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', sans-serif;
+  color: #3A3A3A;
+}
+
+.itemlist-title {
+  text-align: center;
+  margin-top: 20px;
+  padding: 10px;
+  font-size: 26px;
+  font-weight: 700;
+  color: #B38B2E; /* dorado del logo */
+  letter-spacing: 1px;
+  border-bottom: 2px solid #B38B2E;
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.item-list {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  flex-wrap: wrap; /* por si en el futuro hay muchos */
+  margin-top: 30px;
+}
+
+

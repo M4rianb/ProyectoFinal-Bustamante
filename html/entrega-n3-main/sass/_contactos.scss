@@ -1,0 +1,66 @@
+.header-contactos, .nombre, .footer-contactos{
+    border-bottom: 1px solid #e0e0e0;
+}
+//estilos header//
+.header-contactos {
+    background-color: grey;
+    border-bottom: 1px solid #c7c6c6;
+  
+    
+  
+    .navbar {
+      background-color: grey;
+  
+      .navbar-brand img.logo {
+        height: 150px;
+      }
+  
+      .navbar-toggler {
+        border: none;
+  
+        &:focus {
+          box-shadow: none;
+        }
+      }
+  
+      .navbar-collapse {
+        background-color: grey;
+      }
+  
+      .nav-link {
+        color: black;
+  
+        &:hover {
+          color: darkblue;
+        }
+      }
+    }
+  }
+  
+  .main-contactos{
+    background-color: beige;
+    
+
+  }
+
+  //estilos footer//
+  .footer-contactos{
+    border-bottom: 1px solid #ccc;
+    background-color:beige;
+    height: 60vh;
+    display: flex;
+    align-items: center;
+    margin: 10px;
+    
+    .metodosp{
+        font-family: 'Playfair Display', serif;
+        flex-direction: column;
+        justify-content: left;
+    }
+    .metodose{
+        font-family: 'Playfair Display', serif;
+        flex-direction: column;
+        justify-content: right
+        
+    }
+}
