@@ -15,6 +15,8 @@ export default function ButtonAddToCart (props){
             <br/>
             <button onClick={handleClick}>Agregar al carrito</button>
         </div>
+
+ 
     )
   }
 

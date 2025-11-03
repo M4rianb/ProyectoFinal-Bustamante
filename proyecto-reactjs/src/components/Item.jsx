@@ -1,3 +1,4 @@
+import {Link} from 'react-router';
 import ButtonAddToCart from "./ButtonAddToCart";
 import "./Item.css"
 import StateComponent from "./StateComponent";
@@ -5,7 +6,7 @@ import StateComponent from "./StateComponent";
 function Item (props) {
   console.log(props);
   //destructuracion//
-  const {title, price, img,}= props;
+  const {id, title, price, img,}= props;
   
   
   return (
@@ -24,7 +25,14 @@ function Item (props) {
 
       <p className="iteam-card-description">blablabla</p>
       <StateComponent/>
-      <ButtonAddToCart/>
+      <div style={{textAlign: "center"}}>
+        <Link to={`/detalle/${id}`}>
+         <button>Ver mas...</button>
+      
+        </Link>
+      </div>
+      
+      
     </div>
   );
 }

@@ -9,14 +9,14 @@
 }
 
 /* LOGO */
-.nav__logo {
+.nav-logo {
   height: 60px;     /* <--- acá controlamos el tamaño */
   width: auto;
   object-fit: contain;
 }
 
 /* CARRITO */
-.nav__cart {
+.nav-cart {
   height: 36px;     /* <--- y acá también */
   width: auto;
   object-fit: contain;
@@ -24,12 +24,12 @@
   transition: transform .2s ease;
 }
 
-.nav__cart:hover {
+.nav-cart:hover {
   transform: scale(1.12);
 }
 
 /* MENU */
-.nav__menu {
+.nav-menu {
   list-style: none;
   display: flex;
   gap: 26px;
@@ -37,7 +37,7 @@
   padding: 0;
 }
 
-.nav__menu li a {
+.nav-menu li a {
   text-decoration: none;
   font-weight: 600;
   font-size: 18px;
@@ -45,7 +45,7 @@
   transition: color .25s ease, transform .25s ease;
 }
 
-.nav__menu li a:hover {
+.nav-menu li a:hover {
   color: #8C6C23;
   transform: translateY(-2px);
 }

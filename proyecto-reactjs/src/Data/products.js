@@ -6,7 +6,7 @@ const products = [
     description: 'blablala',
     price: 70000,
     stock: 1,
-    category: 'Arabe'
+    category: 'arabes'
   },
   {
     id: 2,
@@ -15,7 +15,7 @@ const products = [
     description: 'blablabla',
     price: 60000,
     stock: 1,
-    category: 'Arabe'
+    category: 'arabes'
   },
   {
     id: 3,
@@ -24,8 +24,17 @@ const products = [
     description: 'Blablabla',
     price: 50000,
     stock: 1,
-    category: 'Arabe'
-  }
+    category: 'arabes'
+  },
+  {
+    id: 4,
+    title: 'Erba Pura',
+    img: '/img/perfumes/erba-pura.jpg',
+    description: 'blablabla',
+    price: 300000,
+    stock: 1,
+    category: 'nicho'
+  },
 ];
 
 
