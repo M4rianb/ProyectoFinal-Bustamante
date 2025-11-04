@@ -3,12 +3,12 @@ import { initializeApp } from "firebase/app";
 import { collection, doc, query, where, getDocs, getDoc, addDoc, getFirestore } from "firebase/firestore";
 import products from './products'
 const firebaseConfig = {
-  apiKey: "AIzaSyDdRuStcHlcPr4iefHN3G_IjMi7smsln8s",
+  apiKey: import.meta.env.VITE_FS_APIKEY,
   authDomain: "proyecto-reactjs-c54c9.firebaseapp.com",
-  projectId: "proyecto-reactjs-c54c9",
+  projectId: import.meta.env.VITE_FS_PROJECT_ID,
   storageBucket: "proyecto-reactjs-c54c9.firebasestorage.app",
   messagingSenderId: "547173626168",
-  appId: "1:547173626168:web:2405463e29e8fbcf8a51cd"
+  appId: import.meta.env.VITE_FS_PROJECT_ID,
 };
 
 const app = initializeApp(firebaseConfig);
@@ -64,8 +64,8 @@ export async function getProductByCateg(categParam){
 }
 
 export async function createOrder(orderData) {
-    const productsRef = collection(db, "orders")
-    const newDoc = await addDoc(productsRef, orderData)
+    const ordersRef = collection(db, "orders")
+    const newDoc = await addDoc(ordersRef, orderData)
     return newDoc;
 }
 

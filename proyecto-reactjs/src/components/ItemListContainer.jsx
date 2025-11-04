@@ -4,62 +4,67 @@ import { useState, useEffect } from "react";
 import { useParams } from "react-router";
 
 export default function ItemListContainer( props) {
- 
- const [items, setItems]= useState([])
- const [loading, setLoading] = useState(true); 
- const {categParam} = useParams(); 
- 
 
- useEffect( () => {
-  setLoading(true);
-  if (categParam){
-   getProductByCateg(categParam)
-   .then( productsByCateg => setItems (productsByCateg))
-      // **Añadido:** Bloque catch para manejar errores
-      .catch((error) => {
-          console.log("Error solicitando datos de categoría:", error);
-          alert("Algo salió mal buscando los productos por categoría");
-      })
-      // **Añadido:** Bloque finally para desactivar la carga
-      .finally( () =>{
-          console.log("Fin de la carga de categoría");
-     setLoading(false); 
-   })
+const [items, setItems]= useState([])
+const [loading, setLoading] = useState(true); 
+const {categParam} = useParams(); 
 
-  }
-  else{
-  getProducts()
-  .then( (itemList)=>{
-   console.log("Promesa terminada")
-   setItems(itemList) 
-  })
-  .catch((error)=>{   console.log("Error solicitando los datos", error);
-   alert("Algo salió mal buscando los productos")
-  })
-  .finally( () =>{
-   console.log("Esto se ejecuta siempre")
-   setLoading(false); 
-  })
- }
+
+useEffect( () => {
+ 
+ setLoading(true);
 
  
- }, [categParam])
+ const productsPromise = categParam 
+ ? getProductByCateg(categParam) 
+ : getProducts();
 
  
- if (loading) {
-  return <h2 style={{ padding: '20px', textAlign: 'center' }}>Cargando lista de productos...</h2>
- }
- 
- return (
-  <div className="itemlist-title">
-   <h2>{props.greeting}</h2>
+ productsPromise
+ .then(productsData => {
    
-   <div style={{ display: "flex", gap: "12px", flexDirection: "row", flexWrap: "wrap", justifyContent: 'center' }}>
-    
-    {
-     items.map(item => (<Item key={item.id} {...item} />))
-    }
-   </div>
-  </div>
- );
+  if (productsData) {
+  setItems(productsData);
+   } else {
+   setItems([]);
+    console.warn("La API devolvió datos nulos o indefinidos.");
+   }
+   console.log("Promesa terminada con éxito.");
+ })
+ .catch((error) => {
+   console.error("Error solicitando los datos:", error);
+   alert("Algo salió mal buscando los productos. Revisa la consola.");
+   setItems([]);
+ })
+ .finally( () => {
+   
+   console.log("Fin del proceso de carga.");
+   setLoading(false); 
+ });
+
+ 
+}, [categParam])
+
+if (loading) {
+ 
+ return <h2 style={{ padding: '20px', textAlign: 'center' }}>Cargando lista de productos...</h2>
+}
+
+
+if (items.length === 0) {
+ return <h2 style={{ padding: '20px', textAlign: 'center', color: '#B8860B' }}>No se encontraron productos en esta sección.</h2>
+}
+
+return (
+ <div className="itemlist-title">
+ <h2>{props.greeting}</h2>
+ 
+ <div style={{ display: "flex", gap: "12px", flexDirection: "row", flexWrap: "wrap", justifyContent: 'center' }}>
+  
+  {
+  items.map(item => (<Item key={item.id} {...item} />))
+  }
+ </div>
+ </div>
+);
 }

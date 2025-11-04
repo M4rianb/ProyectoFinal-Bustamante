@@ -35,6 +35,25 @@ const products = [
     stock: 1,
     category: 'nicho'
   },
+  {
+    id: 5,
+    title: 'Invictus Elixir',
+    img: '/img/perfumes/invictus-elixir.jpg',
+    description: 'blablabla',
+    price: 300000,
+    stock: 1,
+    category: 'diseñador'
+  },
+  {
+    id: 6,
+    title: 'Jean Paul Gaultier Elixir',
+    img: '/img/perfumes/jean-paul-gaultier-elixir.jpg',
+    description: 'blablabla',
+    price: 170000,
+    stock: 1,
+    category: 'diseñador'
+  },
+ 
 ];
 
 
